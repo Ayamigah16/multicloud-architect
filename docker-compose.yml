@@ -1,0 +1,34 @@
+# Production-style deployment: the app plus PostgreSQL with a persistent volume.
+#   cp .env.example .env   # then fill in APP_URL, POSTGRES_PASSWORD, mail and (optionally) Stripe
+#   docker compose up -d --build
+# Put a TLS-terminating reverse proxy (Caddy, nginx, a cloud load balancer) in front of port 8080.
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mca
+      POSTGRES_DB: mca
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mca -d mca"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://mca:${POSTGRES_PASSWORD}@db:5432/mca
+    ports:
+      - "${APP_PORT:-8080}:8080"
+
+volumes:
+  pgdata:

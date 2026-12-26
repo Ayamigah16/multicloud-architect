@@ -1,0 +1,39 @@
+{
+  "project": {
+    "name": "Marketplace MVP Launch",
+    "client": "Fernleaf Labs",
+    "summary": "Fernleaf is launching a two-sided marketplace for local tradespeople and needs to go live in under two months on a tight budget.",
+    "workloadType": "mobile_backend"
+  },
+  "consultant": {
+    "name": "Alex Rivera",
+    "company": "",
+    "email": "",
+    "dailyRateUsd": 800
+  },
+  "scale": {
+    "monthlyActiveUsers": 5000,
+    "peakRps": 20,
+    "trafficPattern": "spiky",
+    "availabilityTarget": 99.5,
+    "multiRegion": false
+  },
+  "data": { "databaseGb": 20, "objectStorageGb": 100, "monthlyEgressGb": 150 },
+  "features": { "cdn": true, "cache": false, "asyncProcessing": true },
+  "budget": { "monthlyUsd": 600, "implementationUsd": 25000 },
+  "compliance": { "frameworks": [], "dataResidency": "any", "waf": false },
+  "team": {
+    "providerSkills": { "aws": 0, "gcp": 1, "azure": 0, "oci": 0, "digitalocean": 2 },
+    "techSkills": { "kubernetes": 0, "serverless": 2, "containers": 2, "linux": 1, "terraform": 0 },
+    "opsCapacity": "none",
+    "size": 3
+  },
+  "preferences": {
+    "priorities": { "cost": 5, "security": 3, "teamFit": 4, "portability": 1, "speed": 5 },
+    "preferredProviders": [],
+    "excludedProviders": [],
+    "excludedPatterns": [],
+    "optionCount": 3
+  },
+  "branding": { "accentColor": "#c2410c" }
+}

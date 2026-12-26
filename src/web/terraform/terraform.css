@@ -1,0 +1,74 @@
+.tf-viewer {
+  position: fixed; inset: 0; z-index: 40; background: #f3f5f9;
+  display: flex; flex-direction: column;
+}
+.tf-viewer .mc-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 8px 14px; background: #fff; border-bottom: 1px solid var(--line);
+}
+.tf-viewer .mc-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tf-viewer .mc-tab {
+  display: flex; align-items: center; gap: 8px; text-align: left; cursor: pointer;
+  border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 5px 12px 5px 6px;
+}
+.tf-viewer .mc-tab.active { border-color: var(--c); box-shadow: inset 0 -3px 0 var(--c); }
+.tf-viewer .mc-tab-letter {
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--c); color: #fff; font-weight: 700; font-size: 12px;
+}
+.tf-viewer .mc-tab-text { font-weight: 600; font-size: 13px; line-height: 1.2; }
+.tf-viewer .mc-tab-text small { display: block; font-weight: 400; color: var(--muted); font-size: 11px; }
+
+.tf-body { flex: 1; display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: 0; }
+@media (max-width: 800px) { .tf-body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } }
+
+.tf-files { background: #fff; border-right: 1px solid var(--line); overflow: auto; padding: 12px 10px; }
+.tf-project { margin: 0 6px 10px; font-size: 13px; }
+.tf-project span { display: block; color: var(--muted); font-size: 12px; }
+.tf-files ul { list-style: none; margin: 0; padding: 0; }
+.tf-files li button {
+  width: 100%; display: flex; gap: 10px; align-items: flex-start; text-align: left; cursor: pointer;
+  border: 0; background: none; border-radius: 6px; padding: 6px 8px; font-size: 13px;
+}
+.tf-files li button:hover { background: #f3f5f9; }
+.tf-files li button.active { background: var(--brand-soft); }
+.tf-name { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; min-width: 0; overflow-wrap: anywhere; }
+.tf-name small { display: block; font-family: Inter, system-ui, sans-serif; color: var(--muted); font-size: 11px; }
+.tf-ext { flex-shrink: 0; width: 10px; height: 10px; margin-top: 4px; border-radius: 2px; background: #9aa3b2; }
+.tf-ext.ext-tf { background: #7b42bc; }
+.tf-ext.ext-md { background: #1f6feb; }
+.tf-ext.ext-example { background: #e3a008; }
+.tf-ext.ext-sh, .tf-ext.ext-yaml, .tf-ext.ext-mjs, .tf-ext.ext-js, .tf-ext.ext-json { background: #1a7f4b; }
+.tf-note { margin: 14px 6px 0; font-size: 12px; color: var(--muted); }
+.tf-note code { font-size: 11.5px; }
+
+.tf-code { display: flex; flex-direction: column; min-height: 0; background: #0f1724; }
+.tf-code-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 6px 12px; background: #111b2b; color: #c9d4e3; border-bottom: 1px solid #1f2b3e;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px;
+}
+.tf-code-bar .btn { background: #1a2638; border-color: #2a3a52; color: #dbe4f0; }
+.tf-code-bar .btn:hover:not(:disabled) { background: #22324a; border-color: #36496a; }
+.tf-pre {
+  flex: 1; margin: 0; overflow: auto; padding: 12px 0; color: #d6deeb;
+  font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 2;
+}
+.tf-pre code { display: block; min-width: max-content; }
+.tf-line { display: block; padding: 0 16px 0 0; white-space: pre; }
+.tf-line::before {
+  content: attr(data-n); display: inline-block; width: 3.5em; margin-right: 14px; padding-right: 8px;
+  text-align: right; color: #4b5a73; user-select: none; border-right: 1px solid #1f2b3e;
+}
+.tf-line:hover { background: rgba(255, 255, 255, 0.03); }
+
+.tk-kw { color: #c792ea; font-weight: 600; }
+.tk-block { color: #82aaff; }
+.tk-attr { color: #7fdbca; }
+.tk-str { color: #ecc48d; }
+.tk-interp { color: #f78c6c; }
+.tk-num { color: #f78c6c; }
+.tk-lit { color: #ff5874; }
+.tk-ref { color: #addb67; }
+.tk-fn { color: #82aaff; }
+.tk-comment { color: #637777; font-style: italic; }

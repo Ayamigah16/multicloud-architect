@@ -1,0 +1,39 @@
+{
+  "project": {
+    "name": "Patient Portal Platform",
+    "client": "Northwind Health",
+    "summary": "Northwind is replacing an on-premises patient scheduling and messaging portal with a cloud-hosted SaaS platform serving 40 clinics.",
+    "workloadType": "web_app"
+  },
+  "consultant": {
+    "name": "Jordan Lee",
+    "company": "Lee Cloud Advisory",
+    "email": "jordan@leecloud.example",
+    "dailyRateUsd": 1200
+  },
+  "scale": {
+    "monthlyActiveUsers": 60000,
+    "peakRps": 250,
+    "trafficPattern": "business_hours",
+    "availabilityTarget": 99.95,
+    "multiRegion": false
+  },
+  "data": { "databaseGb": 300, "objectStorageGb": 2000, "monthlyEgressGb": 800 },
+  "features": { "cdn": true, "cache": true, "asyncProcessing": true },
+  "budget": { "monthlyUsd": 6000, "implementationUsd": 120000 },
+  "compliance": { "frameworks": ["hipaa", "soc2"], "dataResidency": "us", "waf": true },
+  "team": {
+    "providerSkills": { "aws": 2, "gcp": 0, "azure": 1, "oci": 0, "digitalocean": 0 },
+    "techSkills": { "kubernetes": 1, "serverless": 1, "containers": 2, "linux": 2, "terraform": 2 },
+    "opsCapacity": "part_time",
+    "size": 6
+  },
+  "preferences": {
+    "priorities": { "cost": 3, "security": 5, "teamFit": 4, "portability": 2, "speed": 3 },
+    "preferredProviders": [],
+    "excludedProviders": [],
+    "excludedPatterns": [],
+    "optionCount": 3
+  },
+  "branding": { "accentColor": "#0f5c6e" }
+}

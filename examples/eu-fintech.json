@@ -1,0 +1,39 @@
+{
+  "project": {
+    "name": "Payments API Modernisation",
+    "client": "Brightwater Payments GmbH",
+    "summary": "Brightwater processes merchant payouts across the EU and needs a resilient, PCI-scoped API platform with strict EU data residency.",
+    "workloadType": "api_backend"
+  },
+  "consultant": {
+    "name": "Sam Okafor",
+    "company": "Okafor Cloud Engineering",
+    "email": "sam@okafor.example",
+    "dailyRateUsd": 1400
+  },
+  "scale": {
+    "monthlyActiveUsers": 250000,
+    "peakRps": 1200,
+    "trafficPattern": "steady",
+    "availabilityTarget": 99.99,
+    "multiRegion": true
+  },
+  "data": { "databaseGb": 800, "objectStorageGb": 5000, "monthlyEgressGb": 3000 },
+  "features": { "cdn": false, "cache": true, "asyncProcessing": true },
+  "budget": { "monthlyUsd": 18000, "implementationUsd": 0 },
+  "compliance": { "frameworks": ["pci_dss", "gdpr", "iso27001"], "dataResidency": "eu", "waf": true },
+  "team": {
+    "providerSkills": { "aws": 1, "gcp": 1, "azure": 3, "oci": 0, "digitalocean": 0 },
+    "techSkills": { "kubernetes": 2, "serverless": 1, "containers": 3, "linux": 2, "terraform": 3 },
+    "opsCapacity": "dedicated",
+    "size": 14
+  },
+  "preferences": {
+    "priorities": { "cost": 3, "security": 5, "teamFit": 3, "portability": 4, "speed": 2 },
+    "preferredProviders": [],
+    "excludedProviders": [],
+    "excludedPatterns": ["serverless"],
+    "optionCount": 3
+  },
+  "branding": { "accentColor": "#3b2f8f" }
+}

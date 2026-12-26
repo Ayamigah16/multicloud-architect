@@ -1,0 +1,12 @@
+node_modules
+dist
+out
+data
+tests
+.git
+.github
+.env
+*.log
+venv
+multicloud_architect
+multicloud_architect.egg-info
