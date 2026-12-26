@@ -4,6 +4,7 @@
   "description": "Vendor-neutral cloud architecture proposals for independent consultants (SaaS)",
   "type": "module",
   "private": true,
+  "license": "MIT",
   "bin": {
     "mca": "dist/cli.js"
   },
